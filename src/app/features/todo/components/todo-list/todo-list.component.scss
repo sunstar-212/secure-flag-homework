@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.list__item {
+  display: flex;
+  align-items: stretch;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.list__item:last-child {
+  border-bottom: none;
+}
+
+.list__item:hover {
+  background: var(--surface-hover);
+}
+
+.list__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Reorder column: up button, drag handle, down button (stacked). */
+.reorder {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  padding: 0 0.25rem;
+  color: var(--text-subtle);
+}
+
+.reorder__btn {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.1rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-subtle);
+  padding: 0;
+}
+
+.reorder__btn:not(:disabled):hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.reorder__btn:disabled {
+  opacity: 0.3;
+}
+
+.handle {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: transparent;
+  border: none;
+  color: var(--text-subtle);
+  cursor: grab;
+}
+
+.handle:hover {
+  color: var(--text-muted);
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+/* ---- Drag & drop visuals ---- */
+.list__placeholder {
+  height: 3.25rem;
+  margin: 0.35rem;
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.cdk-drag-preview {
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+.cdk-drag-animating {
+  transition: transform 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.list.cdk-drop-list-dragging .list__item:not(.cdk-drag-placeholder) {
+  transition: transform 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ---- Empty state ---- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 2.75rem 1.5rem;
+  color: var(--text-subtle);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.empty__title {
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.empty__hint {
+  margin: 0;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,80 @@
+<ul
+  class="list"
+  cdkDropList
+  (cdkDropListDropped)="drop($event)"
+  *ngIf="todos.length > 0; else empty"
+>
+  <li
+    class="list__item"
+    *ngFor="let todo of todos; let i = index; let first = first; let last = last; trackBy: trackById"
+    cdkDrag
+  >
+    <div class="reorder">
+      <button
+        type="button"
+        class="reorder__btn"
+        (click)="moveUp(i)"
+        [disabled]="first"
+        [attr.aria-label]="'Move up: ' + todo.title"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="handle"
+        cdkDragHandle
+        aria-label="Drag to reorder"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle cx="9" cy="6" r="1.5" fill="currentColor" />
+          <circle cx="15" cy="6" r="1.5" fill="currentColor" />
+          <circle cx="9" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="15" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="9" cy="18" r="1.5" fill="currentColor" />
+          <circle cx="15" cy="18" r="1.5" fill="currentColor" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="reorder__btn"
+        (click)="moveDown(i)"
+        [disabled]="last"
+        [attr.aria-label]="'Move down: ' + todo.title"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <app-todo-item
+      class="list__body"
+      [todo]="todo"
+      (toggle)="toggle.emit($event)"
+      (remove)="remove.emit($event)"
+      (update)="update.emit($event)"
+    ></app-todo-item>
+
+    <div class="list__placeholder" *cdkDragPlaceholder></div>
+  </li>
+</ul>
+
+<ng-template #empty>
+  <div class="empty">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
+      <path
+        d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <p class="empty__title">Nothing here yet</p>
+    <p class="empty__hint">Add a task above to get started.</p>
+  </div>
+</ng-template>

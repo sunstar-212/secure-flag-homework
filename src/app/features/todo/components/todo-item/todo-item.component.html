@@ -1,0 +1,58 @@
+<ng-container *ngIf="!editing; else editTemplate">
+  <div class="item" [class.item--done]="todo.completed">
+    <label class="check">
+      <input
+        type="checkbox"
+        class="check__input"
+        [checked]="todo.completed"
+        (change)="onToggle()"
+        [attr.aria-label]="
+          (todo.completed ? 'Mark as active: ' : 'Mark as completed: ') + todo.title
+        "
+      />
+      <span class="check__box">
+        <svg class="check__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M5 13l4 4L19 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    </label>
+
+    <div class="content">
+      <p class="title">{{ todo.title }}</p>
+      <p class="description" *ngIf="todo.description">{{ todo.description }}</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="icon-btn" (click)="startEdit()" aria-label="Edit task">
+        Edit
+      </button>
+      <button
+        type="button"
+        class="icon-btn icon-btn--danger"
+        (click)="onRemove()"
+        aria-label="Delete task"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #editTemplate>
+  <div class="item item--editing">
+    <app-todo-form
+      [todo]="todo"
+      submitLabel="Save"
+      [showCancel]="true"
+      (formSubmit)="onSave($event)"
+      (cancelled)="cancelEdit()"
+    ></app-todo-form>
+  </div>
+</ng-template>

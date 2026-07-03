@@ -1,0 +1,65 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="todo-form" novalidate>
+  <div class="field">
+    <label [attr.for]="'todo-title'">Title</label>
+    <input
+      id="todo-title"
+      type="text"
+      formControlName="title"
+      appAutofocus
+      autocomplete="off"
+      placeholder="What needs to be done?"
+      [attr.aria-invalid]="title.invalid && title.touched"
+      aria-describedby="todo-title-error"
+    />
+
+    <p
+      id="todo-title-error"
+      class="error"
+      role="alert"
+      *ngIf="title.touched && title.hasError('required')"
+    >
+      Title is required.
+    </p>
+    <p class="error" role="alert" *ngIf="title.hasError('maxlength')">
+      Title must be {{ titleMaxLength }} characters or fewer.
+    </p>
+  </div>
+
+  <div class="field">
+    <label [attr.for]="'todo-description'">
+      Description <span class="optional">(optional)</span>
+    </label>
+    <textarea
+      id="todo-description"
+      formControlName="description"
+      rows="2"
+      autocomplete="off"
+      placeholder="Add more detail…"
+      [attr.aria-invalid]="description.invalid && description.touched"
+      aria-describedby="todo-description-error"
+    ></textarea>
+
+    <p
+      id="todo-description-error"
+      class="error"
+      role="alert"
+      *ngIf="description.hasError('maxlength')"
+    >
+      Description must be {{ descriptionMaxLength }} characters or fewer.
+    </p>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="primary" [disabled]="form.invalid">
+      {{ submitLabel }}
+    </button>
+    <button
+      type="button"
+      class="secondary"
+      *ngIf="showCancel"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+  </div>
+</form>

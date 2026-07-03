@@ -1,0 +1,62 @@
+<section class="page" *ngIf="vm$ | async as vm">
+  <header class="page__header">
+    <span class="brand" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+        <path
+          d="M20 6 9 17l-5-5"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+    <div>
+      <h1>Tasks</h1>
+      <p class="page__subtitle">Add, organise and reorder your work.</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <app-todo-form (formSubmit)="add($event)"></app-todo-form>
+  </div>
+
+  <div class="toolbar">
+    <nav class="filters" aria-label="Filter tasks">
+      <a
+        class="filters__link"
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        All <span class="filters__count">{{ vm.totalCount }}</span>
+      </a>
+      <a
+        class="filters__link"
+        routerLink="/active"
+        routerLinkActive="is-active"
+      >
+        Active <span class="filters__count">{{ vm.activeCount }}</span>
+      </a>
+      <a
+        class="filters__link"
+        routerLink="/completed"
+        routerLinkActive="is-active"
+      >
+        Completed <span class="filters__count">{{ vm.completedCount }}</span>
+      </a>
+    </nav>
+
+    <p class="toolbar__status" aria-live="polite">
+      {{ vm.activeCount }} {{ vm.activeCount === 1 ? 'task' : 'tasks' }} left
+    </p>
+  </div>
+
+  <app-todo-list
+    [todos]="vm.todos"
+    (toggle)="toggle($event)"
+    (remove)="remove($event)"
+    (update)="update($event)"
+    (reorder)="reorder($event)"
+  ></app-todo-list>
+</section>
